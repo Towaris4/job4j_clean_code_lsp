@@ -30,4 +30,17 @@ public class SimpleMenuTest {
                 .isEqualTo(menu.select("Покормить собаку").get());
         menu.forEach(i -> System.out.println(i.getNumber() + i.getName()));
     }
+
+    @Test
+    void whenSelect() {
+        Menu menu = new SimpleMenu();
+        menu.add(Menu.ROOT, "Сходить в магазин", STUB_ACTION);
+        menu.add(Menu.ROOT, "Покормить собаку", STUB_ACTION);
+        menu.add("Сходить в магазин", "Купить продукты", STUB_ACTION);
+        menu.add("Купить продукты", "Купить хлеб", STUB_ACTION);
+        menu.add("Купить продукты", "Купить молоко", STUB_ACTION);
+        Menu.MenuItemInfo menuItemInfo = menu.select("Купить молоко").get();
+        assertThat(new Menu.MenuItemInfo("Купить молоко", List.of(), STUB_ACTION, "1.1.2."))
+                .isEqualTo(menu.select("Купить молоко").get());
+    }
 }
